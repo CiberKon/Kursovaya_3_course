@@ -1,0 +1,64 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'15px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+erDiagram
+  HABITAT_TYPE ||--o{ SITE : "содержит"
+  SITE ||--o{ SURVEY : "проводится"
+  SURVEY ||--o{ SIGHTING : "фиксирует"
+  SPECIES ||--o{ SIGHTING : "встречается"
+  SITE ||--o{ MEASURE : "планируется"
+  MEASURE_TYPE ||--o{ MEASURE : "классифицирует"
+  SURVEY o|--o{ MEASURE : "порождает"
+  SURVEY ||--o{ SURVEY_STATUS_HISTORY : "журналирует"
+
+  HABITAT_TYPE {
+    int id PK
+    string name
+    int attraction_level
+  }
+  SITE {
+    int id PK
+    string code
+    int habitat_type_id FK
+    real area_ha
+    int distance_to_runway_m
+    string status
+  }
+  SPECIES {
+    int id PK
+    string name_ru
+    string name_latin
+    int hazard_class
+    int is_protected
+  }
+  SURVEY {
+    int id PK
+    int site_id FK
+    date survey_date
+    string status
+    string observer
+  }
+  SIGHTING {
+    int id PK
+    int survey_id FK
+    int species_id FK
+    int bird_count
+    int distance_m
+  }
+  MEASURE_TYPE {
+    int id PK
+    string name
+    int default_days
+  }
+  MEASURE {
+    int id PK
+    int site_id FK
+    int measure_type_id FK
+    int survey_id FK
+    date planned_date
+    string status
+  }
+  SURVEY_STATUS_HISTORY {
+    int id PK
+    int survey_id FK
+    string new_status
+    datetime changed_at
+  }

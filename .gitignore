@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Runtime files
+logs/
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+release/data/*.db-wal
+release/data/*.db-shm
+release/data/*.db-journal
+
+# Temporary documents and generated previews
+docs/pdfpages*/
+docs/pdfpages*/*
+docs/word_*.png
+docs/test_min.docx
+docs/test_word*.png
+tools/openxml_validator/bin/
+tools/openxml_validator/obj/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,35 @@
+test_20_risk_recalculation (test_app.CalculationTests.test_20_risk_recalculation) ... ok
+test_21_view_matches_raw_sum (test_app.CalculationTests.test_21_view_matches_raw_sum) ... ok
+test_22_process_high_risk_transaction (test_app.CalculationTests.test_22_process_high_risk_transaction) ... ok
+test_23_transaction_rollback (test_app.CalculationTests.test_23_transaction_rollback) ... ok
+test_24_measure_workflow (test_app.CalculationTests.test_24_measure_workflow) ... ok
+test_40_delete_site_restricted (test_app.IntegrityTests.test_40_delete_site_restricted) ... ok
+test_41_delete_species_restricted (test_app.IntegrityTests.test_41_delete_species_restricted) ... ok
+test_42_site_crud (test_app.IntegrityTests.test_42_site_crud) ... ok
+test_43_schema_rebuild (test_app.IntegrityTests.test_43_schema_rebuild) ... ok
+test_30_operational_report (test_app.ReportTests.test_30_operational_report) ... ok
+test_31_summary_report_totals (test_app.ReportTests.test_31_summary_report_totals) ... ok
+test_32_problem_report (test_app.ReportTests.test_32_problem_report) ... ok
+test_33_csv_export (test_app.ReportTests.test_33_csv_export) ... ok
+test_34_unicode_search (test_app.ReportTests.test_34_unicode_search) ... ok
+test_35_combined_filters (test_app.ReportTests.test_35_combined_filters) ... ok
+test_36_empty_result (test_app.ReportTests.test_36_empty_result) ... ok
+test_01_schema_objects (test_app.SchemaTests.test_01_schema_objects) ... ok
+test_02_foreign_key_enforced (test_app.SchemaTests.test_02_foreign_key_enforced) ... ok
+test_03_check_bird_count (test_app.SchemaTests.test_03_check_bird_count) ... ok
+test_04_unique_site_code (test_app.SchemaTests.test_04_unique_site_code) ... ok
+test_05_unique_sighting (test_app.SchemaTests.test_05_unique_sighting) ... ok
+test_06_foreign_key_check_empty (test_app.SchemaTests.test_06_foreign_key_check_empty) ... ok
+test_07_index_plan (test_app.SchemaTests.test_07_index_plan) ... ok
+test_10_valid_transitions (test_app.StateMachineTests.test_10_valid_transitions) ... ok
+test_11_invalid_transition (test_app.StateMachineTests.test_11_invalid_transition) ... ok
+test_12_future_survey_cannot_be_conducted (test_app.StateMachineTests.test_12_future_survey_cannot_be_conducted) ... ok
+test_13_sighting_only_in_conducted (test_app.StateMachineTests.test_13_sighting_only_in_conducted) ... ok
+test_14_sighting_time_within_survey (test_app.StateMachineTests.test_14_sighting_time_within_survey) ... ok
+test_15_closed_survey_cannot_be_deleted (test_app.StateMachineTests.test_15_closed_survey_cannot_be_deleted) ... ok
+test_16_planned_survey_can_be_deleted (test_app.StateMachineTests.test_16_planned_survey_can_be_deleted) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 11.170s
+
+OK

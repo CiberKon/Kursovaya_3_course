@@ -1,0 +1,13 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#F3F6F1','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70','secondaryColor':'#E4F1E9','tertiaryColor':'#FBF1DC'}}}%%
+graph LR
+  A["Полевой журнал<br/>записи от руки"] --> B["Excel-таблицы<br/>перенос данных"]
+  B --> C["Расчёты и сводки<br/>Word-отчёты"]
+  C --> D["Хранение файлов<br/>папки на компьютере"]
+  D --> E["Отчёт руководству<br/>подготовка 1-2 дня"]
+  A -.->|двойной ввод| P1["Потеря данных"]
+  B -.->|ручные формулы| P2["Ошибки расчётов"]
+  C -.->|нет единой базы| P3["Нет истории"]
+  D -.->|версии файлов| P4["Задержка отчётности"]
+  E -.->|нет контроля| P5["Просроченные меры"]
+  classDef pain fill:#FDF4F2,stroke:#B24A3F,color:#8F2F27,stroke-width:1px
+  class P1,P2,P3,P4,P5 pain

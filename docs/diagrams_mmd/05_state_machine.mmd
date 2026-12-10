@@ -1,0 +1,23 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70'}}}%%
+stateDiagram-v2
+  direction LR
+  [*] --> ZP
+  state "Запланировано" as ZP
+  state "Проведено" as PR
+  state "Обработано" as OB
+  state "Закрыто" as ZK
+  state "Отменено" as OT
+  ZP --> PR : Провести
+  PR --> OB : Обработать
+  OB --> ZK : Закрыть
+  ZP --> OT : Отменить
+  ZK --> [*]
+  OT --> [*]
+  note right of OB
+    Рассчитывается индекс,
+    создаются мероприятия
+  end note
+  note left of ZP
+    Проведение будущей датой
+    запрещено
+  end note

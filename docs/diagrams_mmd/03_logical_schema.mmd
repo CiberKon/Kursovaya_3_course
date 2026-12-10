@@ -1,0 +1,53 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'15px','primaryColor':'#FFFFFF','primaryTextColor':'#1E2A24','primaryBorderColor':'#3B6FA0','lineColor':'#6B7A70'}}}%%
+erDiagram
+  HABITAT_TYPE ||--o{ SITE : "1:N"
+  SITE ||--o{ SURVEY : "1:N"
+  SURVEY ||--o{ SIGHTING : "1:N"
+  SPECIES ||--o{ SIGHTING : "1:N"
+  SITE ||--o{ MEASURE : "1:N"
+  MEASURE_TYPE ||--o{ MEASURE : "1:N"
+  SURVEY o|--o{ MEASURE : "0..1:N"
+  SURVEY ||--o{ SURVEY_STATUS_HISTORY : "1:N"
+
+  HABITAT_TYPE {
+    int id PK
+    string name
+  }
+  SITE {
+    int id PK
+    string code
+    int habitat_type_id FK
+  }
+  SURVEY {
+    int id PK
+    int site_id FK
+    date survey_date
+    string status
+  }
+  SPECIES {
+    int id PK
+    string name_ru
+    int hazard_class
+  }
+  SIGHTING {
+    int id PK
+    int survey_id FK
+    int species_id FK
+    int bird_count
+  }
+  MEASURE_TYPE {
+    int id PK
+    string name
+  }
+  MEASURE {
+    int id PK
+    int site_id FK
+    int measure_type_id FK
+    int survey_id FK
+    string status
+  }
+  SURVEY_STATUS_HISTORY {
+    int id PK
+    int survey_id FK
+    string new_status
+  }

@@ -1,0 +1,33 @@
+%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'Times New Roman','fontSize':'16px','primaryColor':'#F3F6F1','primaryTextColor':'#1E2A24','primaryBorderColor':'#2E7D5B','lineColor':'#6B7A70','secondaryColor':'#E4F1E9','tertiaryColor':'#FBF1DC'}}}%%
+flowchart TB
+  U["Пользователь - специалист орнитологической службы"]
+  subgraph UI["Слой интерфейса: Python, Tkinter, ttk"]
+    UI1["Журнал обследований"]
+    UI2["Справочники"]
+    UI3["Формы ввода и проверка"]
+    UI4["Отчёты и экспорт"]
+  end
+  subgraph S["Сервисный слой: OrnitologyService"]
+    S1["Правила предметной области"]
+    S2["Поиск и фильтрация"]
+    S3["Транзакции и статусы"]
+    S4["Отчёты и CSV"]
+  end
+  subgraph D["Слой доступа к данным: Database"]
+    D1["Параметризованные запросы"]
+    D2["Внешние ключи"]
+    D3["Транзакции"]
+    D4["Обработка ошибок"]
+  end
+  DB[("База данных SQLite")]
+  CSV["CSV-отчёт"]
+  LOG["Журнал ошибок"]
+  U --> UI
+  UI --> S
+  S --> D
+  D --> DB
+  DB --> CSV
+  DB --> LOG
+  classDef layer fill:#FFFFFF,stroke:#2E7D5B,color:#1E2A24
+  classDef db fill:#E4F1E9,stroke:#2E7D5B,color:#1E2A24,stroke-width:2px
+  class DB db
